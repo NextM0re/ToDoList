@@ -1,0 +1,23 @@
+name: fastapiproject
+
+services:
+  postgres:
+    image: postgres:latest
+    env_file: ./postgres/.env
+    # The shared .env also contains FastAPI credentials. Keep them out of PostgreSQL.
+    environment:
+      DB_USER: ""
+      DB_PASSWORD: ""
+    ports:
+      - "25433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+
+volumes:
+  postgres_data:
