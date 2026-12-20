@@ -4,16 +4,13 @@ services:
   postgres:
     image: postgres:latest
     env_file: ./postgres/.env
-    # The shared .env also contains FastAPI credentials. Keep them out of PostgreSQL.
-    environment:
-      DB_USER: ""
-      DB_PASSWORD: ""
     ports:
-      - "25433:5432"
+      - "127.0.0.1:${DB_PORT:-25433}:5432"
     volumes:
       - postgres_data:/var/lib/postgresql
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
     healthcheck:
-      test: ["CMD-SHELL", 'pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      test: ["CMD-SHELL", 'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
       interval: 5s
       timeout: 3s
       retries: 10
