@@ -1,5 +1,5 @@
 [project]
-name = "fastapi-project"
+name = "ToDoList"
 version = "0.1.0"
 dependencies = [
     "fastapi",

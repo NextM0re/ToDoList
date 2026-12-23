@@ -2,7 +2,7 @@ from fastapi import FastAPI
 
 from .features.identity.router import router as identity_router
 
-app = FastAPI()
+app = FastAPI(title="ToDoList")
 app.include_router(identity_router)
 
 

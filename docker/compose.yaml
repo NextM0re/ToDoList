@@ -1,4 +1,4 @@
-name: fastapiproject
+name: todolist
 
 services:
   postgres:
