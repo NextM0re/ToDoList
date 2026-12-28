@@ -1,8 +1,10 @@
 from fastapi import APIRouter
 
 from .create.endpoint import router as create_router
+from .get_filtered.endpoint import router as get_filtered_router
 
 
 router = APIRouter(prefix="/tasks", tags=["Tasks"])
 
 router.include_router(create_router)
+router.include_router(get_filtered_router)
