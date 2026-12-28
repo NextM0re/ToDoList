@@ -5,6 +5,7 @@ from pwdlib import PasswordHash
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.domain.entities.category import Category
 from app.domain.entities.user import User
 from app.domain.exceptions.user import UserAlreadyExistsError
 
@@ -26,6 +27,15 @@ async def handle(email: str, password: str, session: AsyncSession) -> TokenPair:
         async with session.begin():
             session.add(user)
             await session.flush()
+
+            session.add(
+                Category(
+                    name="Base category",
+                    user_id=user.id,
+                    is_default=True,
+                )
+            )
+
             return await create_session(user.id, session)
 
     except IntegrityError as exc:
