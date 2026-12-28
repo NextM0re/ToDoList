@@ -1,10 +1,12 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict
+
+from app.shared.validation import NonEmptyName
 
 
 class CreateCategoryRequest(BaseModel):
-    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+    model_config = ConfigDict(extra="forbid")
 
-    name: str = Field(min_length=1, pattern=r"^[^\x00]*$")
+    name: NonEmptyName
 
 
 class CreateCategoryResponse(BaseModel):

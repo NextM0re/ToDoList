@@ -1,4 +1,8 @@
-from .base import ConflictError
+from .base import BusinessValidationError, ConflictError
+
+
+class EmptyCategoryNameError(BusinessValidationError):
+    public_message = "Category name cannot be empty."
 
 
 class CategoryAlreadyExistsError(ConflictError):

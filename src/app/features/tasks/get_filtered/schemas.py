@@ -1,12 +1,13 @@
 from pydantic import BaseModel, Field
 
 from app.domain.enums.task_status import TaskStatus
+from app.shared.validation import IntId
 
 
 class GetFilteredTasksRequest(BaseModel):
-    category_ids: list[int] | None = None
+    category_ids: list[IntId] | None = None
     statuses: list[TaskStatus] | None = None
-    cursor: int | None = None
+    cursor: IntId | None = None
     limit: int = Field(default=50, ge=1, le=50)
 
 

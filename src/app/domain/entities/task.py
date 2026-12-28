@@ -1,6 +1,7 @@
 from dataclasses import dataclass, field
 
 from app.domain.enums.task_status import TaskStatus
+from app.domain.exceptions.task import EmptyTaskNameError
 
 
 @dataclass
@@ -15,4 +16,4 @@ class Task:
         self.status = TaskStatus.NEW
         self.name = self.name.strip()
         if not self.name:
-            raise ValueError("Task name cannot be empty.")
+            raise EmptyTaskNameError()

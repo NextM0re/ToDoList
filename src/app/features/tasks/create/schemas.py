@@ -1,16 +1,15 @@
-from typing import Annotated
-
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.domain.enums.task_status import TaskStatus
+from app.shared.validation import NonEmptyName, StrictIntId
 
 
 class CreateTaskRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, pattern=r"^[^\x00]*$")]
+    name: NonEmptyName
     description: str | None = Field(default=None, pattern=r"^[^\x00]*$")
-    category_id: int | None = None
+    category_id: StrictIntId | None = None
 
 
 class CreateTaskResponse(BaseModel):

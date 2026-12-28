@@ -2,6 +2,7 @@ from fastapi import APIRouter
 
 from app.shared.dependencies.auth import CurrentIdentity
 from app.shared.dependencies.database import SessionDep
+from app.shared.validation import IntId
 
 from .handler import handle
 from .schemas import UpdateCategoryRequest, UpdateCategoryResponse
@@ -11,7 +12,12 @@ router = APIRouter()
 
 
 @router.patch("/update", response_model=UpdateCategoryResponse)
-async def update_category(id: int, data: UpdateCategoryRequest, identity: CurrentIdentity, session: SessionDep):
+async def update_category(
+    id: IntId,
+    data: UpdateCategoryRequest,
+    identity: CurrentIdentity,
+    session: SessionDep,
+):
     return await handle(
         user_id=identity.user_id,
         category_id=id,
