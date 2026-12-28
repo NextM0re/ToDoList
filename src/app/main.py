@@ -1,10 +1,12 @@
 from fastapi import FastAPI
 
-from app.infrastructure.database.mappings import user  # noqa: F401
+from app.infrastructure.database.mappings import register_mappings
 
 from .features.identity.router import router as identity_router
 from .features.users.router import router as users_router
 
+
+register_mappings()
 
 app = FastAPI(title="ToDoList")
 

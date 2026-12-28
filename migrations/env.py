@@ -7,7 +7,9 @@ from sqlalchemy.ext.asyncio import create_async_engine
 
 from app.infrastructure.config import database_url
 from app.infrastructure.database.base import Base
-from app.infrastructure.database.mappings import user
+from app.infrastructure.database.mappings import register_mappings
+
+register_mappings()
 
 target_metadata = Base.metadata
 
