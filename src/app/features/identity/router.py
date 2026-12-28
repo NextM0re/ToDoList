@@ -1,8 +1,10 @@
 from fastapi import APIRouter
 
 from .login.endpoint import router as login_router
+from .refresh_token.endpoint import router as refresh_router
 
 
 router = APIRouter(prefix="/identity", tags=["Identity"])
 
 router.include_router(login_router)
+router.include_router(refresh_router)

@@ -4,7 +4,7 @@ version = "0.1.0"
 dependencies = [
     "fastapi",
     "uvicorn",
-    "SQLAlchemy[asyncio]>=2.0,<3",
+    "SQLAlchemy[asyncio]>=2.1,<3",
     "asyncpg",
     "alembic",
     "pydantic-settings>=2.16,<3",

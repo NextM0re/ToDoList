@@ -22,3 +22,7 @@ class BusinessValidationError(DomainError):
     
 class UnauthorizedError(DomainError):
     public_message = "Invalid email or password"
+
+
+class InvalidRefreshTokenError(UnauthorizedError):
+    public_message = "Invalid or expired refresh token"
