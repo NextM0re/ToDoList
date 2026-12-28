@@ -1,7 +1,7 @@
 from datetime import UTC, datetime
 from uuid import UUID
 
-from sqlalchemy import inspect, select
+from sqlalchemy import inspect, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.domain.entities.auth_session import AuthSession
@@ -16,10 +16,7 @@ async def handle(user_id: UUID, session_id: UUID, session: AsyncSession) -> None
         query = (
             select(User, AuthSession)
             .join(AuthSession)
-            .filter_by(
-                user_id=user_id,
-                is_active=True,
-                revoked_at=None)
+            .filter_by(user_id=user_id, is_active=True, revoked_at=None)
             .where(session_id_column == session_id)
             .with_for_update()
         )
@@ -28,7 +25,13 @@ async def handle(user_id: UUID, session_id: UUID, session: AsyncSession) -> None
             raise InvalidAccessTokenError()
 
         user, auth = row
-        if auth.expires_at <= datetime.now(UTC):
+        now = datetime.now(UTC)
+        if auth.expires_at <= now:
             raise InvalidAccessTokenError()
 
-        await session.delete(user)
+        user.is_active = False
+        await session.execute(
+            update(AuthSession)
+            .values(revoked_at=now)
+            .filter_by(user_id=user_id, revoked_at=None)
+        )
