@@ -1,4 +1,4 @@
-from pydantic import SecretStr
+from pydantic import Field, PositiveInt, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
@@ -28,3 +28,16 @@ database_url = URL.create(
     username=db.db_user,
     password=db.db_password.get_secret_value(),
 )
+
+class TokenSettings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_depth=2,
+        extra="ignore",
+        hide_input_in_errors=True,
+    )
+
+    jwt_secret: SecretStr = Field(min_length=32)
+    jwt_access_token_expire_minutes: PositiveInt
+    refresh_token_expire_days: PositiveInt
+

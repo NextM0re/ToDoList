@@ -24,12 +24,8 @@ async def handle(email: str, password: str, session: AsyncSession) -> User:
             session.add(user)
 
     except IntegrityError as exc:
-        # SQLAlchemy 2.0 exposes the original asyncpg error through __cause__.
-        error = getattr(exc, "driver_exception", None) or exc.orig.__cause__
-        if (
-            isinstance(error, UniqueViolationError)
-            and error.constraint_name == "users_email_key"
-        ):
+        error = exc.driver_exception
+        if isinstance(error, UniqueViolationError):
             raise UserAlreadyExistsError() from exc
 
         raise
