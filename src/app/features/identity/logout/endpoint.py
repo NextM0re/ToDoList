@@ -12,6 +12,6 @@ router = APIRouter()
 @router.post("/logout", status_code=204, response_class=Response)
 async def logout(data: LogoutRequest, session: SessionDep) -> None:
     await handle(
-        data.refresh_token.get_secret_value(),
-        session
+        refresh_token=data.refresh_token.get_secret_value(),
+        session=session,
     )

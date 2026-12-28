@@ -12,6 +12,6 @@ router = APIRouter()
 @router.post("/refresh")
 async def refresh(data: RefreshRequest, session: SessionDep) -> RefreshResponse:
     return await handle(
-        data.refresh_token.get_secret_value(),
-        session,
+        refresh_token=data.refresh_token.get_secret_value(),
+        session=session,
     )
