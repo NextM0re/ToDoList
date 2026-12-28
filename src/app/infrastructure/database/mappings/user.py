@@ -11,6 +11,8 @@ users = Table(
     Column("password_hash", String, nullable=False),
     Column("is_active", Boolean, nullable=False),
     Column("created_at", DateTime(timezone=True), nullable=False),
+    Column("first_name", String, nullable=True),
+    Column("last_name", String, nullable=True),
     schema="identity"
 )
 
