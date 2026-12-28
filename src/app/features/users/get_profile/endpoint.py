@@ -1,9 +1,7 @@
-from fastapi import APIRouter, Depends
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter
 
-from app.infrastructure.database.session import get_session
-from app.infrastructure.security.token_provider import AccessTokenClaims
-from app.shared.dependencies.auth import get_current_identity
+from app.shared.dependencies.auth import CurrentIdentity
+from app.shared.dependencies.database import SessionDep
 
 from .handler import handle
 from .schemas import GetProfileResponse
@@ -13,7 +11,7 @@ router = APIRouter()
 
 
 @router.get("/get_profile")
-async def get_profile(identity: AccessTokenClaims = Depends(get_current_identity), session: AsyncSession = Depends(get_session)) -> GetProfileResponse:
+async def get_profile(identity: CurrentIdentity, session: SessionDep) -> GetProfileResponse:
     return await handle(
         user_id=identity.user_id,
         session=session,
