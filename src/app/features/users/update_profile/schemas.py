@@ -1,4 +1,5 @@
 from typing import Annotated, Self
+from uuid import UUID
 
 from pydantic import MISSING, BaseModel, ConfigDict, EmailStr, Field, model_validator
 
@@ -18,3 +19,10 @@ class UpdateProfileRequest(BaseModel):
         if not self.model_fields_set:
             raise ValueError("Provide at least one profile field")
         return self
+
+
+class UpdateProfileResponse(BaseModel):
+    id: UUID
+    email: str
+    first_name: str | None
+    last_name: str | None

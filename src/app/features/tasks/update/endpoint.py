@@ -5,15 +5,14 @@ from app.infrastructure.database.session import get_session
 from app.infrastructure.security.token_provider import AccessTokenClaims
 from app.shared.dependencies.auth import get_current_identity
 
-from ..get_filtered.schemas import GetTaskResponse
 from .handler import handle
-from .schemas import UpdateTaskRequest
+from .schemas import UpdateTaskRequest, UpdateTaskResponse
 
 
 router = APIRouter()
 
 
-@router.patch("/update", response_model=GetTaskResponse)
+@router.patch("/update", response_model=UpdateTaskResponse)
 async def update_task(id: int, data: UpdateTaskRequest, identity: AccessTokenClaims = Depends(get_current_identity), session: AsyncSession = Depends(get_session)):
     return await handle(
         user_id=identity.user_id,

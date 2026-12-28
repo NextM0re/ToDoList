@@ -22,3 +22,11 @@ class UpdateTaskRequest(BaseModel):
         if not self.model_fields_set:
             raise ValueError("Provide at least one task field")
         return self
+
+
+class UpdateTaskResponse(BaseModel):
+    id: int
+    name: str
+    description: str | None
+    category_id: int
+    status: TaskStatus
