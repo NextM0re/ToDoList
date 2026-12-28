@@ -19,8 +19,9 @@ async def handle(refresh_token: str, session: AsyncSession) -> RefreshResponse:
     async with session.begin():
         query = (
             select(RefreshToken, AuthSession)
+            .select_from(User)
             .join(AuthSession)
-            .join(User)
+            .join(RefreshToken)
             .filter_by(
                 token_hash=token_hash,
                 revoked_at=None,

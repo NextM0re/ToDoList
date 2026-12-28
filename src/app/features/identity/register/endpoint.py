@@ -11,10 +11,7 @@ router = APIRouter()
 
 
 @router.post("/register", status_code=201, response_model=RegisterResponse)
-async def register(
-    data: RegisterRequest,
-    session: AsyncSession = Depends(get_session),
-):
+async def register(data: RegisterRequest, session: AsyncSession = Depends(get_session)):
     return await handle(
         data.email,
         data.password.get_secret_value(),

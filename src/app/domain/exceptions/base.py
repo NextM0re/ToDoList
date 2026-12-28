@@ -24,5 +24,9 @@ class UnauthorizedError(DomainError):
     public_message = "Invalid email or password"
 
 
+class InvalidAccessTokenError(UnauthorizedError):
+    public_message = "Invalid or expired access token"
+
+
 class InvalidRefreshTokenError(UnauthorizedError):
     public_message = "Invalid or expired refresh token"
