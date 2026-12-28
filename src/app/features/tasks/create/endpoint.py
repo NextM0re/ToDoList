@@ -16,7 +16,6 @@ router = APIRouter()
 async def create_task(data: CreateTaskRequest, identity: AccessTokenClaims = Depends(get_current_identity), session: AsyncSession = Depends(get_session)):
     return await handle(
         user_id=identity.user_id,
-        session_id=identity.session_id,
         name=data.name,
         description=data.description,
         category_id=data.category_id,

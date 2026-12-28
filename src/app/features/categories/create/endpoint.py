@@ -13,10 +13,9 @@ router = APIRouter()
 
 
 @router.post("/create", status_code=201, response_model=CreateCategoryResponse)
-async def create_category(data: CreateCategoryRequest, identity: AccessTokenClaims = Depends(get_current_identity),session: AsyncSession = Depends(get_session)):
+async def create_category(data: CreateCategoryRequest, identity: AccessTokenClaims = Depends(get_current_identity), session: AsyncSession = Depends(get_session)):
     return await handle(
         user_id=identity.user_id,
-        session_id=identity.session_id,
         name=data.name,
         session=session,
     )

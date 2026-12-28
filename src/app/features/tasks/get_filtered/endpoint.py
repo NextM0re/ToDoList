@@ -18,7 +18,6 @@ router = APIRouter()
 async def get_filtered_tasks(data: Annotated[GetFilteredTasksRequest, Query()], identity: AccessTokenClaims = Depends(get_current_identity), session: AsyncSession = Depends(get_session)) -> GetFilteredTasksResponse:
     return await handle(
         user_id=identity.user_id,
-        session_id=identity.session_id,
         data=data,
         session=session,
     )

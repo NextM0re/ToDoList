@@ -16,6 +16,5 @@ router = APIRouter()
 async def get_profile(identity: AccessTokenClaims = Depends(get_current_identity), session: AsyncSession = Depends(get_session)) -> GetProfileResponse:
     return await handle(
         user_id=identity.user_id,
-        session_id=identity.session_id,
         session=session,
     )

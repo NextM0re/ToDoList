@@ -16,7 +16,6 @@ router = APIRouter()
 async def update_category(id: int, data: UpdateCategoryRequest, identity: AccessTokenClaims = Depends(get_current_identity), session: AsyncSession = Depends(get_session)):
     return await handle(
         user_id=identity.user_id,
-        session_id=identity.session_id,
         category_id=id,
         name=data.name,
         session=session,
