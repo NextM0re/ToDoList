@@ -1,17 +1,18 @@
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.infrastructure.database.session import get_session
 
+from ..auth_session_service import TokenPair
 from .handler import handle
-from .schemas import LoginRequest, LoginResponse
+from .schemas import LoginRequest
 
 
 router = APIRouter()
 
 
 @router.post("/login")
-async def login(data: LoginRequest, session: AsyncSession = Depends(get_session),) -> LoginResponse:
+async def login(data: LoginRequest, session: AsyncSession = Depends(get_session)) -> TokenPair:
     return await handle(
         data.email,
         data.password.get_secret_value(),

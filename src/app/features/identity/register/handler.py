@@ -8,10 +8,13 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.domain.entities.user import User
 from app.domain.exceptions.user import UserAlreadyExistsError
 
+from ..auth_session_service import TokenPair, create_session
+
+
 hasher = PasswordHash.recommended()
 
 
-async def handle(email: str, password: str, session: AsyncSession) -> User:
+async def handle(email: str, password: str, session: AsyncSession) -> TokenPair:
     password_hash = await to_thread(hasher.hash, password)
 
     user = User(
@@ -22,12 +25,11 @@ async def handle(email: str, password: str, session: AsyncSession) -> User:
     try:
         async with session.begin():
             session.add(user)
+            await session.flush()
+            return await create_session(user.id, session)
 
     except IntegrityError as exc:
         error = exc.driver_exception
         if isinstance(error, UniqueViolationError):
             raise UserAlreadyExistsError() from exc
-
         raise
-
-    return user
