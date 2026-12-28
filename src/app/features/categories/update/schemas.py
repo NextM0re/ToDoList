@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.shared.validation import NonEmptyName
 
@@ -6,7 +6,7 @@ from app.shared.validation import NonEmptyName
 class UpdateCategoryRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
-    name: NonEmptyName
+    name: NonEmptyName = Field(max_length=255)
 
 
 class UpdateCategoryResponse(BaseModel):

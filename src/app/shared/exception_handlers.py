@@ -1,4 +1,5 @@
 from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 import app.domain.exceptions.base as base
@@ -24,5 +25,13 @@ def _register_domain_handler(app: FastAPI, error_type: type[base.DomainError], s
 
 
 def register_exception_handlers(app: FastAPI) -> None:
+    @app.exception_handler(RequestValidationError)
+    async def handle_request_validation(exc: RequestValidationError) -> JSONResponse:
+        detail = [
+            {"loc": error["loc"], "type": error["type"], "msg": error["msg"]}
+            for error in exc.errors()
+        ]
+        return JSONResponse(status_code=422, content={"detail": detail})
+
     for error_type, status_code in EXCEPTION_STATUS_CODES.items():
         _register_domain_handler(app, error_type, status_code)

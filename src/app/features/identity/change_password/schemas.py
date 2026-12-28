@@ -1,6 +1,8 @@
-from pydantic import BaseModel, Field, SecretStr
+from pydantic import BaseModel, SecretStr
+
+from ..validation import NewPassword
 
 
 class ChangePasswordRequest(BaseModel):
     current_password: SecretStr
-    new_password: SecretStr = Field(min_length=8)
+    new_password: NewPassword

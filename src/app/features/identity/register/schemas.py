@@ -1,6 +1,8 @@
-from pydantic import BaseModel, EmailStr, Field, SecretStr
+from pydantic import BaseModel, EmailStr
+
+from ..validation import NewPassword
 
 
 class RegisterRequest(BaseModel):
     email: EmailStr
-    password: SecretStr = Field(min_length=8)
+    password: NewPassword
