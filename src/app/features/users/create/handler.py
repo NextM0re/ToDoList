@@ -10,8 +10,8 @@ from app.domain.exceptions.user import UserAlreadyExistsError
 
 hasher = PasswordHash.recommended()
 
-async def handle(email: str, password: str, session: AsyncSession) -> User:
 
+async def handle(email: str, password: str, session: AsyncSession) -> User:
     password_hash = await to_thread(hasher.hash, password)
 
     user = User(
@@ -24,8 +24,12 @@ async def handle(email: str, password: str, session: AsyncSession) -> User:
             session.add(user)
 
     except IntegrityError as exc:
-        error = exc.driver_exception
-        if isinstance(error, UniqueViolationError):
+        # SQLAlchemy 2.0 exposes the original asyncpg error through __cause__.
+        error = getattr(exc, "driver_exception", None) or exc.orig.__cause__
+        if (
+            isinstance(error, UniqueViolationError)
+            and error.constraint_name == "users_email_key"
+        ):
             raise UserAlreadyExistsError() from exc
 
         raise
