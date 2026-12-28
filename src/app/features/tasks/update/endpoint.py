@@ -7,7 +7,6 @@ from app.shared.validation import IntId
 from .handler import handle
 from .schemas import UpdateTaskRequest, UpdateTaskResponse
 
-
 router = APIRouter()
 
 
@@ -18,6 +17,7 @@ async def update_task(
     identity: CurrentIdentity,
     session: SessionDep,
 ):
+    """Updates the fields you send. A null `description` clears it."""
     return await handle(
         user_id=identity.user_id,
         task_id=id,

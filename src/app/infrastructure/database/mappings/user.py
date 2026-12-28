@@ -13,7 +13,7 @@ users = Table(
     Column("created_at", DateTime(timezone=True), nullable=False),
     Column("first_name", String, nullable=True),
     Column("last_name", String, nullable=True),
-    schema="identity"
+    schema="identity",
 )
 
 Base.registry.map_imperatively(User, users)

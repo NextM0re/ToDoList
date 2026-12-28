@@ -11,6 +11,7 @@ from app.infrastructure.security import token_provider
 
 
 async def handle(refresh_token: str, session: AsyncSession) -> None:
+    """Accepts only an unused refresh token from an active session."""
     token_hash = token_provider.hash_refresh_token(refresh_token)
 
     async with session.begin():

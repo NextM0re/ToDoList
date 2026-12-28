@@ -9,10 +9,9 @@ from app.domain.entities.user import User
 
 
 async def handle(user_id: UUID, session: AsyncSession) -> None:
+    """Revokes access but keeps the user's profile and tasks."""
     await session.execute(
-        update(User)
-        .values(is_active=False)
-        .filter_by(id=user_id)
+        update(User).values(is_active=False).filter_by(id=user_id)
     )
     await session.execute(
         update(AuthSession)

@@ -10,7 +10,10 @@ from app.domain.exceptions.base import ForbiddenError, NotFoundError
 from app.domain.exceptions.category import CategoryAlreadyExistsError
 
 
-async def handle(user_id: UUID, category_id: int, name: str, session: AsyncSession) -> Category:
+async def handle(
+    user_id: UUID, category_id: int, name: str, session: AsyncSession
+) -> Category:
+    """Locks the user's category and checks that it can be renamed."""
     categories = inspect(Category).columns
 
     query = (

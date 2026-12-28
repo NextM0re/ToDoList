@@ -13,6 +13,7 @@ class Task:
     id: int | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
+        """Trims the name, rejects blanks and sets status to New."""
         self.status = TaskStatus.NEW
         self.name = self.name.strip()
         if not self.name:

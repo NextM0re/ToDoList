@@ -9,12 +9,14 @@ from app.domain.exceptions.base import UnauthorizedError
 
 from ..auth_session_service import TokenPair, create_session
 
-
 hasher = PasswordHash.recommended()
 DUMMY_HASH = hasher.hash("dummy-password")
 
 
-async def handle(email: str, password: str, session: AsyncSession) -> TokenPair:
+async def handle(
+    email: str, password: str, session: AsyncSession
+) -> TokenPair:
+    """Checks the password and account status before signing in."""
     async with session.begin():
         user = await session.scalar(
             select(User)
@@ -22,6 +24,7 @@ async def handle(email: str, password: str, session: AsyncSession) -> TokenPair:
             .with_for_update(read=True)
         )
 
+        # Use a dummy hash to reduce timing leaks for unknown emails.
         stored_hash = user.password_hash if user else DUMMY_HASH
         valid_password = await to_thread(hasher.verify, password, stored_hash)
         if user is None or not valid_password:

@@ -6,15 +6,28 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.domain.entities.category import Category
 from app.domain.entities.task import Task
 
-from .schemas import GetFilteredTasksRequest, GetFilteredTasksResponse, GetTaskResponse
+from .schemas import (
+    GetFilteredTasksRequest,
+    GetFilteredTasksResponse,
+    GetTaskResponse,
+)
 
 
-async def handle(user_id: UUID, data: GetFilteredTasksRequest, session: AsyncSession) -> GetFilteredTasksResponse:
+async def handle(
+    user_id: UUID, data: GetFilteredTasksRequest, session: AsyncSession
+) -> GetFilteredTasksResponse:
+    """Fetches one page of matching tasks in descending ID order."""
     categories = inspect(Category).columns
     tasks = inspect(Task).columns
 
     query = (
-        select(tasks.id, tasks.name, tasks.description, tasks.category_id, tasks.status)
+        select(
+            tasks.id,
+            tasks.name,
+            tasks.description,
+            tasks.category_id,
+            tasks.status,
+        )
         .join(Category)
         .where(categories.user_id == user_id)
     )
@@ -26,9 +39,10 @@ async def handle(user_id: UUID, data: GetFilteredTasksRequest, session: AsyncSes
     if data.cursor is not None:
         query = query.where(tasks.id < data.cursor)
 
+    # An extra row tells us if there's another page without a count.
     query = query.order_by(tasks.id.desc()).limit(data.limit + 1)
     rows = (await session.execute(query)).mappings().all()
-    items = [GetTaskResponse.model_validate(row) for row in rows[:data.limit]]
+    items = [GetTaskResponse.model_validate(row) for row in rows[: data.limit]]
 
     return GetFilteredTasksResponse(
         items=items,

@@ -9,6 +9,7 @@ from app.domain.exceptions.base import NotFoundError
 
 
 async def handle(user_id: UUID, task_id: int, session: AsyncSession) -> None:
+    """Checks category ownership as part of the delete query."""
     tasks = inspect(Task).columns
     categories = inspect(Category).columns
 

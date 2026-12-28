@@ -8,7 +8,6 @@ from .features.identity.router import router as identity_router
 from .features.tasks.router import router as tasks_router
 from .features.users.router import router as users_router
 
-
 register_mappings()
 
 app = FastAPI(title="ToDoList")

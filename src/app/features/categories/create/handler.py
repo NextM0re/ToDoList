@@ -9,6 +9,7 @@ from app.domain.exceptions.category import CategoryAlreadyExistsError
 
 
 async def handle(user_id: UUID, name: str, session: AsyncSession) -> Category:
+    """Saves the category or reports a name conflict."""
     category = Category(name=name, user_id=user_id)
     session.add(category)
 

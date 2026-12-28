@@ -7,7 +7,6 @@ from app.shared.validation import IntId
 from .handler import handle
 from .schemas import UpdateCategoryRequest, UpdateCategoryResponse
 
-
 router = APIRouter()
 
 
@@ -18,6 +17,7 @@ async def update_category(
     identity: CurrentIdentity,
     session: SessionDep,
 ):
+    """Renames a category unless it's the default one."""
     return await handle(
         user_id=identity.user_id,
         category_id=id,

@@ -13,7 +13,7 @@ from .schemas import RefreshResponse
 
 
 async def handle(refresh_token: str, session: AsyncSession) -> RefreshResponse:
-
+    """Rotates the single-use refresh token and extends the session."""
     token_hash = token_provider.hash_refresh_token(refresh_token)
 
     async with session.begin():
@@ -59,4 +59,5 @@ async def handle(refresh_token: str, session: AsyncSession) -> RefreshResponse:
                 refresh_token=new_token,
             )
 
+    # Raising inside the transaction would undo the revocation.
     raise InvalidRefreshTokenError()

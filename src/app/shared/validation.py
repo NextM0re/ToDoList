@@ -4,6 +4,7 @@ from pydantic import BeforeValidator, Field, StringConstraints
 
 
 def _strip_name(value: object) -> object:
+    """Trims names before checking their length and contents."""
     return value.strip() if isinstance(value, str) else value
 
 

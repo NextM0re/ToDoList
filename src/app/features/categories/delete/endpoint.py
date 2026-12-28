@@ -6,7 +6,6 @@ from app.shared.validation import IntId
 
 from .handler import handle
 
-
 router = APIRouter()
 
 
@@ -16,6 +15,7 @@ async def delete_category(
     identity: CurrentIdentity,
     session: SessionDep,
 ) -> None:
+    """Deletes a non-default category and all its tasks."""
     await handle(
         user_id=identity.user_id,
         category_id=id,

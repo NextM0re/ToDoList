@@ -6,7 +6,6 @@ from app.shared.validation import IntId
 
 from .handler import handle
 
-
 router = APIRouter()
 
 
@@ -16,6 +15,7 @@ async def delete_task(
     identity: CurrentIdentity,
     session: SessionDep,
 ) -> None:
+    """Deletes one of your tasks and leaves its category intact."""
     await handle(
         user_id=identity.user_id,
         task_id=id,

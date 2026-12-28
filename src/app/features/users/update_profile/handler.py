@@ -12,7 +12,10 @@ from app.domain.exceptions.user import UserAlreadyExistsError
 from .schemas import UpdateProfileRequest
 
 
-async def handle(user_id: UUID, data: UpdateProfileRequest, session: AsyncSession) -> User:
+async def handle(
+    user_id: UUID, data: UpdateProfileRequest, session: AsyncSession
+) -> User:
+    """Updates only the fields sent and stores email in lowercase."""
     user = await session.get_one(
         User,
         user_id,

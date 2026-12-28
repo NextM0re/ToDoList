@@ -11,7 +11,10 @@ from app.domain.exceptions.base import NotFoundError
 from .schemas import UpdateTaskRequest
 
 
-async def handle(user_id: UUID, task_id: int, data: UpdateTaskRequest, session: AsyncSession) -> Task:
+async def handle(
+    user_id: UUID, task_id: int, data: UpdateTaskRequest, session: AsyncSession
+) -> Task:
+    """Checks that the user owns the task and any new category."""
     tasks = inspect(Task).columns
     categories = inspect(Category).columns
 
@@ -25,10 +28,16 @@ async def handle(user_id: UUID, task_id: int, data: UpdateTaskRequest, session: 
     if task is None:
         raise NotFoundError()
 
-    if data.category_id is not MISSING and data.category_id != task.category_id:
+    if (
+        data.category_id is not MISSING
+        and data.category_id != task.category_id
+    ):
         category_query = (
             select(categories.id)
-            .where(categories.id == data.category_id, categories.user_id == user_id)
+            .where(
+                categories.id == data.category_id,
+                categories.user_id == user_id,
+            )
             .with_for_update(read=True)
         )
         if await session.scalar(category_query) is None:
@@ -38,6 +47,7 @@ async def handle(user_id: UUID, task_id: int, data: UpdateTaskRequest, session: 
 
     if data.name is not MISSING:
         task.name = data.name
+    # None clears the description. MISSING leaves it untouched.
     if data.description is not MISSING:
         task.description = data.description
     if data.status is not MISSING:

@@ -18,8 +18,8 @@ class ForbiddenError(DomainError):
 
 class BusinessValidationError(DomainError):
     public_message = "Business rule violation"
-    
-    
+
+
 class UnauthorizedError(DomainError):
     public_message = "Invalid email or password"
 

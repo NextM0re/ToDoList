@@ -15,17 +15,7 @@ target_metadata = Base.metadata
 
 
 def run_migrations_offline() -> None:
-    """Run migrations in 'offline' mode.
-
-    This configures the context with just a URL
-    and not an Engine, though an Engine is acceptable
-    here as well.  By skipping the Engine creation
-    we don't even need a DBAPI to be available.
-
-    Calls to context.execute() here emit the given string to the
-    script output.
-
-    """
+    """Writes migration SQL without opening a database connection."""
     url = database_url
     context.configure(
         url=url,
@@ -39,6 +29,7 @@ def run_migrations_offline() -> None:
 
 
 def do_run_migrations(connection: Connection) -> None:
+    """Runs migrations for the identity and tasks schemas."""
     context.configure(
         connection=connection,
         target_metadata=target_metadata,
@@ -50,11 +41,7 @@ def do_run_migrations(connection: Connection) -> None:
 
 
 async def run_async_migrations() -> None:
-    """In this scenario we need to create an Engine
-    and associate a connection with the context.
-
-    """
-
+    """Runs Alembic's synchronous steps on an async connection."""
     connectable = create_async_engine(
         database_url,
         poolclass=pool.NullPool,
@@ -67,7 +54,7 @@ async def run_async_migrations() -> None:
 
 
 def run_migrations_online() -> None:
-    """Run migrations in 'online' mode."""
+    """Starts the event loop for the Alembic CLI."""
 
     asyncio.run(run_async_migrations())
 

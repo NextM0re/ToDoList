@@ -12,6 +12,7 @@ class Category:
     id: int | None = field(default=None, init=False)
 
     def __post_init__(self) -> None:
+        """Trims the category name and rejects blank names."""
         self.name = self.name.strip()
         if not self.name:
             raise EmptyCategoryNameError()

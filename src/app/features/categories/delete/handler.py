@@ -7,7 +7,10 @@ from app.domain.entities.category import Category
 from app.domain.exceptions.base import ForbiddenError, NotFoundError
 
 
-async def handle(user_id: UUID, category_id: int, session: AsyncSession) -> None:
+async def handle(
+    user_id: UUID, category_id: int, session: AsyncSession
+) -> None:
+    """Checks ownership. The database deletes the related tasks."""
     categories = inspect(Category).columns
 
     query = (

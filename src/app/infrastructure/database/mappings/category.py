@@ -1,11 +1,20 @@
 from sqlalchemy import (
-    Boolean, CheckConstraint, Column, ForeignKey, Identity, Index,
-    Integer, Table, Text, Uuid, false, func,
+    Boolean,
+    CheckConstraint,
+    Column,
+    ForeignKey,
+    Identity,
+    Index,
+    Integer,
+    Table,
+    Text,
+    Uuid,
+    false,
+    func,
 )
 
 from app.domain.entities.category import Category
 from app.infrastructure.database.base import Base
-
 
 categories = Table(
     "categories",

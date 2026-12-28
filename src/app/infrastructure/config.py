@@ -18,6 +18,7 @@ class DatabaseSettings(BaseSettings):
     db_user: str
     db_password: SecretStr
 
+
 db = DatabaseSettings.settings_cached()
 
 database_url = URL.create(
@@ -28,6 +29,7 @@ database_url = URL.create(
     username=db.db_user,
     password=db.db_password.get_secret_value(),
 )
+
 
 class TokenSettings(BaseSettings):
     model_config = SettingsConfigDict(
@@ -40,4 +42,3 @@ class TokenSettings(BaseSettings):
     jwt_secret: SecretStr = Field(min_length=32)
     jwt_access_token_expire_minutes: PositiveInt
     refresh_token_expire_days: PositiveInt
-

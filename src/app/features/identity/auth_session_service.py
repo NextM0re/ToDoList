@@ -14,6 +14,7 @@ class TokenPair(BaseModel):
 
 
 async def create_session(user_id: UUID, session: AsyncSession) -> TokenPair:
+    """Opens a session and stores only the hash of its refresh token."""
     auth = AuthSession(
         user_id=user_id,
         expires_at=token_provider.refresh_expires_at(),

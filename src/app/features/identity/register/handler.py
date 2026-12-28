@@ -11,11 +11,13 @@ from app.domain.exceptions.user import UserAlreadyExistsError
 
 from ..auth_session_service import TokenPair, create_session
 
-
 hasher = PasswordHash.recommended()
 
 
-async def handle(email: str, password: str, session: AsyncSession) -> TokenPair:
+async def handle(
+    email: str, password: str, session: AsyncSession
+) -> TokenPair:
+    """Saves the user, default category and session together."""
     password_hash = await to_thread(hasher.hash, password)
 
     user = User(

@@ -5,7 +5,6 @@ from pydantic import MISSING, BaseModel, ConfigDict, Field, model_validator
 from app.domain.enums.task_status import TaskStatus
 from app.shared.validation import NonEmptyName, StrictIntId
 
-
 TaskDescription = Annotated[str, Field(pattern=r"^[^\x00]*$")]
 
 
@@ -21,6 +20,7 @@ class UpdateTaskRequest(BaseModel):
 
     @model_validator(mode="after")
     def require_changes(self) -> Self:
+        """Requires at least one task field to be present."""
         if not self.model_fields_set:
             raise ValueError("Provide at least one task field")
         return self

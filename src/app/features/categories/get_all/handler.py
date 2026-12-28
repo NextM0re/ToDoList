@@ -8,7 +8,10 @@ from app.domain.entities.category import Category
 from .schemas import GetCategoryResponse
 
 
-async def handle(user_id: UUID, session: AsyncSession) -> list[GetCategoryResponse]:
+async def handle(
+    user_id: UUID, session: AsyncSession
+) -> list[GetCategoryResponse]:
+    """Fetches the user's categories, including those with no tasks."""
     categories = inspect(Category).columns
 
     query = (
