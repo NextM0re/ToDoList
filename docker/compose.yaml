@@ -16,5 +16,35 @@ services:
       retries: 10
       start_period: 5s
 
+  migrations:
+    build: ..
+    env_file: ./postgres/.env
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      POSTGRES_USER: ""
+      POSTGRES_PASSWORD: ""
+    command: ["alembic", "upgrade", "head"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  api:
+    build: ..
+    env_file:
+      - ./postgres/.env
+      - path: ../.env
+        required: false
+    environment:
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      POSTGRES_USER: ""
+      POSTGRES_PASSWORD: ""
+    ports:
+      - "127.0.0.1:${API_PORT:-8000}:8000"
+    depends_on:
+      migrations:
+        condition: service_completed_successfully
+
 volumes:
   postgres_data:
